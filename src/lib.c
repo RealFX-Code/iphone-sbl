@@ -59,10 +59,10 @@ void panic(const char *msg) {
     crash_log[3] = fp;
 
     fb_printf("\n%s: %s\n", __func__, msg);
-    fb_printf(" >>> Crashdump = 0x%lx\n", crash_log);
-    fb_printf(" >>> SP = 0x%x (0x%x)\n", sp, crash_log[1]);
-    fb_printf(" >>> LR = 0x%x (0x%x)\n", lr, crash_log[2]);
-    fb_printf(" >>> FP = 0x%x (0x%x)\n", fp, crash_log[3]);
+    fb_printf("Crashdump = 0x%lx\n", crash_log);
+    fb_printf(" > SP = 0x%x (0x%x)\n", sp, crash_log[1]);
+    fb_printf(" > LR = 0x%x (0x%x)\n", lr, crash_log[2]);
+    fb_printf(" > FP = 0x%x (0x%x)\n", fp, crash_log[3]);
 
     hang(); 
 }
