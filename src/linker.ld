@@ -30,4 +30,12 @@ SECTIONS
         . = ALIGN(4);
         _bss_end = .;
     }
+
+    . = ALIGN(16);
+    __stack_start = .;
+    .stack (NOLOAD) : ALIGN(8) {
+        . = . + 0x10000;  /* 64KB */
+    }
+    __stack_end = .;
+
 }

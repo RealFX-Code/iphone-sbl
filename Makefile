@@ -23,7 +23,7 @@ CFLAGS := -mlittle-endian -mfpu=vfp -mthumb \
 		-Wno-array-bounds -Wno-unused-value -Wno-unused-but-set-variable \
 		-Wno-misleading-indentation -Wno-address-of-packed-member \
 		-Wno-unused-const-variable -Wno-unused-function \
-		-Wno-unused-variable -Wno-maybe-uninitialized \
+		-Wno-unused-variable -Wno-maybe-uninitialized -fno-omit-frame-pointer \
 		-Wno-address -Wno-bool-compare -Wno-logical-not-parentheses \
 		-Wno-format-overflow -nostdlib -ffreestanding -fno-builtin
 
