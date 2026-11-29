@@ -1,9 +1,12 @@
 # iphone-sbl
 
-```
-SPDX-License-Identifier: GPL-3.0-or-later
-Copyright (C) 2026 Leah
-```
+- [iphone-sbl](#iphone-sbl)
+  - [Building](#building)
+  - [Booting](#booting)
+    - [Option 1: Pwned DFU with Alloc8](#option-1-pwned-dfu-with-alloc8)
+    - [Option 2: Pwned DFU with PrimePWN](#option-2-pwned-dfu-with-primepwn)
+  - [Booting: Continued!](#booting-continued)
+  - [Current status](#current-status)
 
 A small, wip secondary bootloader for older iphones.
 
@@ -27,7 +30,7 @@ That will make you `iphone-sbl.elf`, `iphone-sbl.bin`, and `iphone-sbl.img3` . T
 
 A lot of the programs used in these sections such as irecovery, iboot32patcher, xpwntool, primepwn, etc. can be found in [Legacy-iOS-Kit](https://github.com/LukeZGD/Legacy-iOS-Kit)
 
-### Pwned DFU with Alloc8
+### Option 1: Pwned DFU with Alloc8
 
 Prerequisites:
  - Alloc8 installed
@@ -56,7 +59,7 @@ $ irecovery -c "reboot"
 
 ```
 
-### Pwned DFU with PrimePWN
+### Option 2: Pwned DFU with PrimePWN
 
 First, enter recovery mode:
 
@@ -135,3 +138,8 @@ $ irecovery -c "go"
 - [x] A text console on the framebuffer
 - [ ] Hand off execution to Linux
 
+
+```
+SPDX-License-Identifier: GPL-3.0-or-later
+Copyright (C) 2026 Leah
+```
