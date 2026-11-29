@@ -56,7 +56,7 @@ TARGET_IMG3	:= $(TARGET_NAME).img3
 
 # src files & obj files
 #SRC := $(foreach x, $(SRC_PATH), $(wildcard $(addprefix $(x)/*,.c*)))
-SRC := start.S lib/arm/memchr.S lib/arm/memset.S main.c lib.c lib/framebuffer/framebuffer.c lib/libc/string.c
+SRC := start.S lib/arm/memchr.S lib/arm/memset.S main.c lib/iphone-sbl.c lib/framebuffer/framebuffer.c lib/libc/string.c
 
 CFLAGS += -DFONT_$(FONT)
 

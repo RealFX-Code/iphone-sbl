@@ -3,12 +3,12 @@
  *  SPDX-FileCopyrightText: 2026 Leah <leah@realfx.rocks>
  */
 
-#ifndef __LIB_H
-#define __LIB_H
+#ifndef __IPHONE_SBL_H
+#define __IPHONE_SBL_H
 
 #include <stdarg.h>
 
 void hang(void);
 void panic(const char *msg);
 
-#endif /* __LIB_H */
+#endif /* __IPHONE_SBL_H */

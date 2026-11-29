@@ -3,10 +3,9 @@
  *  SPDX-FileCopyrightText: 2026 Leah <leah@realfx.rocks>
  */
 
-#include "include/lib.h"
 #include <plat/plat.h>
 #include <lib/framebuffer.h>
-#include <lib.h>
+#include <lib/iphone-sbl.h>
 #include <stdint.h>
 #include <lib/mem.h>
 
