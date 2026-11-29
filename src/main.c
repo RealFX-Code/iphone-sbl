@@ -3,7 +3,9 @@
  *  SPDX-FileCopyrightText: 2026 Leah <leah@realfx.rocks>
  */
 
+#include "include/lib.h"
 #include <plat/plat.h>
+#include <lib/framebuffer.h>
 #include <lib.h>
 #include <stdint.h>
 #include <lib/mem.h>
@@ -38,8 +40,8 @@ int main() {
     for(;;) {
         if (!buttons_is_pushed(BUTTONS_HOME))
             fb_print(".");
-        if (!buttons_is_pushed(BUTTONS_HOLD))
-            break;
+        if (!buttons_is_pushed(BUTTONS_HOLD) && buttons_is_pushed(BUTTONS_VOLUP))
+            panic("Panic combo pressed");
     }
 
 	plat_exit();

@@ -10,6 +10,8 @@
 #include <lib/string.h>
 #include <stdint.h>
 
+#include <lib/npf_config.h>
+
 static fb_config_t fb_config = {0};
 
 static uint32_t text_scale = 1;
@@ -242,4 +244,29 @@ void fb_warning_icon(uint32_t cx, uint32_t y, uint32_t size) {
     uint32_t dot_r = stem_r + 1;
     uint32_t dot_y = stem_bot + dot_r * 3;
     fb_fill_circle(cx, dot_y, dot_r, FB_BLACK);
+}
+
+static void fb_putc_callback(int c, void *ctx) {
+    (void)ctx;
+    fb_putc(c);
+}
+
+int fb_vprintf(const char *fmt, va_list args) {
+    return npf_vpprintf(&fb_putc_callback, NULL, fmt, args);
+}
+
+int fb_printf(const char *fmt, ...) {
+    va_list args;
+    va_start(args, fmt);
+    int ret = fb_vprintf(fmt, args);
+    va_end(args);
+    return ret;
+}
+
+int fb_print(const char *str) {
+    size_t len = strlen(str);
+	int i;
+	for(i = 0; i < len; i++) {
+		fb_putc(str[i]);
+	}
 }

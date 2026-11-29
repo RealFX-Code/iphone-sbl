@@ -8,10 +8,6 @@
 
 #include <stdarg.h>
 
-int fb_vprintf(const char *fmt, va_list args);
-int fb_printf(const char *fmt, ...);
-int fb_print(const char *str);
-
 void hang(void);
 void panic(const char *msg);
 

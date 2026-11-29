@@ -77,3 +77,7 @@ fb_config_t *fb_get_config(void);
 uint32_t fb_rgb(uint8_t r, uint8_t g, uint8_t b);
 
 void fb_warning_icon(uint32_t cx, uint32_t y, uint32_t size);
+
+int fb_vprintf(const char *fmt, va_list args);
+int fb_printf(const char *fmt, ...);
+int fb_print(const char *str);

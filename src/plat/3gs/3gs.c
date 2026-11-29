@@ -9,7 +9,6 @@
 
 #include <plat/3gs/3gs.h>
 #include <lib/framebuffer.h>
-#include <lib.h>
 #include <stdint.h>
 
 void plat_init(void) {
