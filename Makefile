@@ -27,21 +27,15 @@ CFLAGS := -mlittle-endian -mfpu=vfp -mthumb \
 		-Wno-address -Wno-bool-compare -Wno-logical-not-parentheses \
 		-Wno-format-overflow -nostdlib -ffreestanding -fno-builtin
 
-ifeq ($(PLAT), 3gs)
+ifneq ($(filter $(PLAT), 3gs 4),)
     CFLAGS   += -mcpu=cortex-a8
-    LOAD_ADDR := 0x40000000
-else ifeq ($(PLAT), 4)
-    CFLAGS   += -mcpu=cortex-a8
-    LOAD_ADDR := 0x41000000
 else ifneq ($(filter $(PLAT), 2g 3g),)
     CFLAGS   += -mcpu=arm1176jzf-s
-    LOAD_ADDR := 0x09000000
 else
-    $(error Unknown PLAT '$(PLAT)'. Use 2g, 3g, 3gs, or 4)
+    $(error Unknown PLAT '$(PLAT)'. (Check src/plat/))
 endif
 
-
-LDFLAGS := $(PLAT_FLAGS) -nostdlib -Wl,-Ttext=$(LOAD_ADDR) -Wl,-e,_start -Wl,-T,src/linker.ld
+LDFLAGS := $(PLAT_FLAGS) -nostdlib -Wl,-e,_start -Wl,-T,src/linker.ld
 
 # Set up includes
 CFLAGS += -Isrc/include

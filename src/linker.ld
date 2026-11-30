@@ -8,7 +8,8 @@ ENTRY(_start)
 
 SECTIONS
 {
-    . = 0x40000000;
+    /* +20 to compensate for the img3 header */
+    . = 0x40000020;
 
     .text : {
         *(.text.boot)
