@@ -20,7 +20,7 @@ void plat_init(void) {
         4, 32
     );
 
-    fb_clear(0x00000000);
+    fb_clear(FB_BLACK);
     fb_printf("Framebuffer initialized.\n");
 
 	return;
