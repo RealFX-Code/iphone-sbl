@@ -270,3 +270,21 @@ int fb_print(const char *str) {
 		fb_putc(str[i]);
 	}
 }
+
+void fb_draw_bootsplash(uint32_t bootsplash_x, uint32_t bootsplash_y, unsigned char bootsplash[]) {
+    uint32_t start_x = (fb_config.width  - bootsplash_x) / 2;
+    uint32_t start_y = (fb_config.height - bootsplash_y) / 2;
+
+    for (uint32_t y = 0; y < bootsplash_y; y++) {
+        for (uint32_t x = 0; x < bootsplash_x; x++) {
+            uint32_t idx   = (y * bootsplash_x + x) * 2;
+            uint8_t  grey  = bootsplash[idx];
+            uint8_t  alpha = 255 - bootsplash[idx + 1];
+
+            if (alpha == 0) continue;
+
+            uint8_t c = (grey * alpha) / 255;
+            fb_pixel(start_x + x, start_y + y, ((0xFFU << 24) | ((uint32_t)c << 16) | ((uint32_t)c << 8) | c));
+        }
+    }
+}

@@ -8,8 +8,8 @@
  */
 
 #include <plat/3gs/3gs.h>
+#include <plat/3gs/3gs_applelogo.h>
 #include <lib/framebuffer.h>
-#include <stdint.h>
 
 void plat_init(void) {
 
@@ -21,6 +21,9 @@ void plat_init(void) {
     );
 
     fb_clear(FB_BLACK);
+
+    fb_draw_bootsplash(applelogo_w, applelogo_h, applelogo);
+
     fb_printf("Framebuffer initialized.\n");
 
 	return;

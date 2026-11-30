@@ -81,3 +81,5 @@ void fb_warning_icon(uint32_t cx, uint32_t y, uint32_t size);
 int fb_vprintf(const char *fmt, va_list args);
 int fb_printf(const char *fmt, ...);
 int fb_print(const char *str);
+
+void fb_draw_bootsplash(uint32_t bootsplash_x, uint32_t bootsplash_y, unsigned char bootsplash[]);
