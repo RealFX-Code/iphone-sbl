@@ -6,6 +6,11 @@
 #ifndef __MEM_H
 #define __MEM_H
 
+#include <stddef.h>
+
+void *
+memcpy (void *dest, const void *src, size_t len);
+
 #include <stdint.h>
 
 #define dsb(option) __asm__ __volatile__ ("dsb " #option : : : "memory")

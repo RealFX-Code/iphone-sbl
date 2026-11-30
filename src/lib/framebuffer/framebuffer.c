@@ -271,7 +271,11 @@ int fb_print(const char *str) {
 	}
 }
 
-void fb_draw_bootsplash(uint32_t bootsplash_x, uint32_t bootsplash_y, unsigned char bootsplash[]) {
+/*
+ *  Apple's "AppleLogo" files are wierd, they're greyscale with an alpha channel.
+ *  This function takes the raw bytes from that file decrypted and draws them to the display.
+ */
+void fb_draw_bootsplash_apple(uint32_t bootsplash_x, uint32_t bootsplash_y, unsigned char bootsplash[]) {
     uint32_t start_x = (fb_config.width  - bootsplash_x) / 2;
     uint32_t start_y = (fb_config.height - bootsplash_y) / 2;
 

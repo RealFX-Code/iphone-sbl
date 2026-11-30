@@ -19,7 +19,7 @@ READELF		= $(CROSS_COMPILE)readelf
 STRIP		= $(CROSS_COMPILE)strip
 
 CFLAGS := -mlittle-endian -mfpu=vfp -mthumb \
-		-mthumb-interwork -fPIC -Wno-error -lgcc \
+		-mthumb-interwork -Wno-error -lgcc \
 		-Wno-array-bounds -Wno-unused-value -Wno-unused-but-set-variable \
 		-Wno-misleading-indentation -Wno-address-of-packed-member \
 		-Wno-unused-const-variable -Wno-unused-function \
@@ -50,7 +50,7 @@ TARGET_IMG3	:= $(TARGET_NAME).img3
 
 # src files & obj files
 #SRC := $(foreach x, $(SRC_PATH), $(wildcard $(addprefix $(x)/*,.c*)))
-SRC := start.S lib/arm/memchr.S lib/arm/memset.S main.c lib/iphone-sbl.c lib/framebuffer/framebuffer.c lib/libc/string.c
+SRC := start.S lib/arm/memchr.S lib/arm/memset.S lib/arm/memcpy.c main.c lib/iphone-sbl.c lib/framebuffer/framebuffer.c lib/libc/string.c payload.S jump_to_linux.S linux.c
 
 CFLAGS += -DFONT_$(FONT)
 

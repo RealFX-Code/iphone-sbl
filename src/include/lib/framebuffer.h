@@ -82,4 +82,4 @@ int fb_vprintf(const char *fmt, va_list args);
 int fb_printf(const char *fmt, ...);
 int fb_print(const char *str);
 
-void fb_draw_bootsplash(uint32_t bootsplash_x, uint32_t bootsplash_y, unsigned char bootsplash[]);
+void fb_draw_bootsplash_apple(uint32_t bootsplash_x, uint32_t bootsplash_y, unsigned char bootsplash[]);

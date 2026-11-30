@@ -22,7 +22,7 @@ void plat_init(void) {
 
     fb_clear(FB_BLACK);
 
-    fb_draw_bootsplash(applelogo_w, applelogo_h, applelogo);
+    fb_draw_bootsplash_apple(applelogo_w, applelogo_h, applelogo);
 
     fb_printf("Framebuffer initialized.\n");
 

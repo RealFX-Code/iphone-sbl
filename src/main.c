@@ -9,6 +9,8 @@
 #include <stdint.h>
 #include <lib/mem.h>
 
+extern void boot_linux(void);
+
 int buttons_is_pushed(int which) {
     uint8_t pin = which & 0x7;
 	which = which >> 8;
@@ -35,10 +37,16 @@ int main() {
 	fb_printf("  .88.          db   8D 88   8D 88booo.\n");
 	fb_printf("Y888888P        `8888Y' Y8888P' Y88888P\n");
 	fb_printf("\n");
+	fb_printf("iphone-sbl menu:\n");
+	fb_printf(" - Home button: Boot Linux\n");
+	fb_printf(" - POWER + Volume UP: Panic\n");
 	
+	// Begin main loop
     for(;;) {
-        if (!buttons_is_pushed(BUTTONS_HOME))
-            fb_print(".");
+        if (!buttons_is_pushed(BUTTONS_HOME)){
+			fb_printf("Booting linux...\n");
+			boot_linux();
+		}
         if (!buttons_is_pushed(BUTTONS_HOLD) && buttons_is_pushed(BUTTONS_VOLUP))
             panic("Panic combo pressed");
     }

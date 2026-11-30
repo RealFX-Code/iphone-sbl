@@ -5,3 +5,6 @@
 iphone-sbl.elf
 iphone-sbl.bin
 iphone-sbl.img3
+*.dtb
+zImage
+*.bin
