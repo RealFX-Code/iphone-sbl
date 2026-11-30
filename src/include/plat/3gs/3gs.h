@@ -14,6 +14,7 @@
 #define FRAMEBUFFER_X       320
 #define FRAMEBUFFER_Y       480
 
+#define BUTTONS_RINGER_AB   0x1403
 #define BUTTONS_VOLUP       0x1600
 #define BUTTONS_VOLDOWN     0x1601
 #define BUTTONS_HOME        0x1606
