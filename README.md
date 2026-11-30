@@ -15,14 +15,17 @@ My only device that I can test / develop for is the iPhone 3GS
 ## Building
 
 First you need an ARM toolchain, Archlinux's `arm-none-eabi-gcc` is what I use.
+Make sure to also have `arm-none-eabi-newlib`! Gentoo's crossdev should install it automatically.
 
 Then select your platform. E.G. `3gs`.
 
 Make it:
 
 ```
-$ make CROSS_COMPILE=arm-none-eabi- PLAT=3gs
+$ make CROSS_COMPILE=arm-none-eabi- PLAT=3gs FONT=8x8 all
 ```
+
+NOTE: You can technically omit `FONT=8x8`, or replace it with either `calstone` or `comicfans`.
 
 That will make you `iphone-sbl.elf`, `iphone-sbl.bin`, and `iphone-sbl.img3` . The img3 is the one you want to send to the device.
 
@@ -104,7 +107,9 @@ Now we can boot a patched recovery mode to boot our custom binaries.
 
 You can use any version of these you want, it doesn't matter what iOS version is installed on the device. I use the latest 6.1.6 for my testing, so those *will* work.
 
-To patch these, Use these decryption keys to decrypt the firmware to get the iBSS and iBEC files: https://theapplewiki.com/wiki/Keys:BrightonMaps_10B500_(iPhone2,1)
+Download the full IPSW for your device and unzip it. You want to use the iBSS and iBEC files. They won't be in the root of your zip.
+
+To patch them, use these decryption keys from TheAppleWiki to decrypt the firmware to get the raw iBSS and iBEC files: https://theapplewiki.com/wiki/Keys:BrightonMaps_10B500_(iPhone2,1)
 
 You can then use iboot32patcher to patch them, and then use xpwntool to repackage them as img3 images, which is what i'm sending to the device.
 
@@ -127,7 +132,7 @@ $ irecovery -f iphone-sbl.img3
 
 $ irecovery -c "go"
 
-# You should now see the device disconnect from USB and show a plain white screen!
+# You should now see the device disconnect from USB and show the i-sbl splash.
 
 ```
 
